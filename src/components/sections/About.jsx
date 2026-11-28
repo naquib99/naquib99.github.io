@@ -1,3 +1,4 @@
+import { FaBriefcase, FaGraduationCap, FaMedal } from "react-icons/fa";
 import { RevealOnScroll } from "../RevealOnScroll";
 
 const skillGroups = [
@@ -10,6 +11,7 @@ const skillGroups = [
     skills: [
       "Laravel (MVC)",
       "Filament",
+      "Supabase",
       "REST API Design",
       "Eloquent ORM",
       "Microsoft Graph / M365",
@@ -17,17 +19,36 @@ const skillGroups = [
   },
   {
     title: "Frontend",
-    skills: ["Angular", "React", "Astro", "Ionic", "Tailwind CSS", "HTML/CSS"],
+    skills: [
+      "Next.js",
+      "Angular",
+      "React",
+      "Ionic",
+      "Astro",
+      "Tailwind CSS",
+      "TypeScript",
+      "HTML/CSS",
+    ],
   },
   {
-    title: "Database, Infra & Tooling",
+    title: "Database & Infra",
     skills: [
       "MySQL",
+      "Supabase (PostgreSQL)",
       "Git & GitHub",
+      "Vercel",
       "cPanel",
       "Plesk",
-      "VS Code",
+    ],
+  },
+  {
+    title: "AI & Tooling",
+    skills: [
       "Claude Code",
+      "Skills, MCP & Plugins",
+      "Agentic Workflows",
+      "Prompt Engineering",
+      "VS Code",
     ],
   },
 ];
@@ -38,11 +59,13 @@ const experience = [
     company: "Perbadanan Wakaf Selangor (PWS)",
     period: "Sep 2023 – Present",
     points: [
+      "Developed and maintained the Wakaf Selangor mobile app (Ionic, Angular, TypeScript) for iOS and Android, and owned its REST API layer to WordPress and internal transaction services: real-time updates, digital receipting and donation processing.",
       "Designed, developed and shipped two full-stack Laravel/Filament/MySQL apps end-to-end (eStafPWS and Borang Online), reducing internal processing time by 50%.",
       "Integrated Microsoft 365 (Microsoft Graph) for email notifications and Microsoft SSO login.",
-      "Owned the REST API layer connecting the Wakaf Selangor mobile app to WordPress and internal transaction services: real-time updates, digital receipting and donation processing.",
-      "Supported the rollout of an LHDNM-approved digital receipting system, digitizing thousands of donor records.",
+      "Independently built a new system end-to-end with Claude Code, using skills, MCP integrations and plugins to speed up feature delivery, debugging and code reviews.",
+      "Managed all source code with Git and GitHub: clean branch workflows, descriptive commits and full version history.",
       "Gathered requirements with stakeholders and handled production support across application, database and server layers (cPanel, Plesk, WordPress).",
+      "Assisted the rollout of an LHDNM-approved digital receipting system, digitizing thousands of donor records.",
     ],
   },
   {
@@ -51,7 +74,7 @@ const experience = [
     period: "Mar 2023 – Aug 2023",
     points: [
       "Shipped a cross-platform mobile app (Ionic, Angular, TypeScript) from scratch, cutting development time by 40% versus native.",
-      "Took part in code reviews and contributed backend logic that reduced manual data entry.",
+      "Picked up new framework conventions with minimal supervision, took part in code reviews and contributed backend logic that reduced manual data entry.",
     ],
   },
   {
@@ -75,26 +98,36 @@ export const About = () => {
     >
       <RevealOnScroll>
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-grad-a to-grad-b bg-clip-text text-transparent heading-halo text-center">
+          <h2 className="text-3xl font-bold mb-8 text-fg heading-halo text-center">
             About Me
           </h2>
 
           <div className="rounded-xl p-8 border-line border bg-card backdrop-blur-md hover:-translate-y-1 transition-all">
-            <p className="text-body mb-6">
-              I'm a Full-Stack Software Developer with 3+ years of professional
-              experience owning features end-to-end, from backend API design to
-              frontend UI delivery, in production systems used daily by real
-              users. I pick up new frameworks, tools and integrations quickly
-              with minimal supervision, use AI-assisted development (Claude
-              Code) to ship efficiently, and follow disciplined Git/GitHub
-              practices to keep codebases clean and reviewable.
-            </p>
+            <div className="text-body mb-6 space-y-4 text-justify hyphens-auto">
+              <p>
+                I'm a Full-Stack Software Developer with 3+ years of
+                professional experience owning features across the whole
+                software lifecycle, from requirements and architecture to
+                development, testing, deployment and maintenance, in production
+                systems used daily by real users.
+              </p>
+              <p>
+                I pick up new frameworks, tools and integrations quickly with
+                minimal supervision. I build with AI-assisted development
+                daily: I delivered a new system with Claude Code (skills, MCP,
+                plugins) and now apply the same approach to new projects on
+                Next.js, Supabase and Vercel, while following disciplined
+                Git/GitHub practices to keep codebases clean and reviewable.
+              </p>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {skillGroups.map(({ title, skills }) => (
+              {skillGroups.map(({ title, skills }, i) => (
                 <div
                   key={title}
-                  className="rounded-xl p-6 hover:-translate-y-1 transition-all"
+                  className={`rounded-xl p-6 hover:-translate-y-1 transition-all ${
+                    i === skillGroups.length - 1 && i % 2 === 0 ? "md:col-span-2" : ""
+                  }`}
                 >
                   <h3 className="text-xl font-bold mb-4">{title}</h3>
                   <div className="flex flex-wrap gap-2">
@@ -111,7 +144,7 @@ export const About = () => {
 
           {/* WORK EXPERIENCE TIMELINE */}
           <div className="mt-8 p-6 md:p-8 rounded-xl border-line border bg-card backdrop-blur-md">
-            <h3 className="text-xl font-bold mb-6"> 🧑🏻‍💼 Work Experience </h3>
+            <h3 className="flex items-center gap-2 text-xl font-bold mb-6"><FaBriefcase aria-hidden="true" className="w-5 h-5 text-accent" /> Work Experience</h3>
             <ol className="relative border-l-2 border-line ml-2 space-y-8">
               {experience.map(({ role, company, period, points }, i) => (
                 <li key={company} className="relative pl-6 group">
@@ -145,7 +178,7 @@ export const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
             {/* EDUCATION */}
             <div className="p-6 rounded-xl border-line border bg-card backdrop-blur-md hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4"> 🎓 Education </h3>
+              <h3 className="flex items-center gap-2 text-xl font-bold mb-4"><FaGraduationCap aria-hidden="true" className="w-5 h-5 text-accent" /> Education</h3>
               <ul className="list-disc list-inside text-body space-y-2">
                 <li>
                   <strong>
@@ -170,7 +203,7 @@ export const About = () => {
 
             {/* ACTIVITIES & LANGUAGES */}
             <div className="p-6 rounded-xl border-line border bg-card backdrop-blur-md hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4"> 🏅 Activities & Languages </h3>
+              <h3 className="flex items-center gap-2 text-xl font-bold mb-4"><FaMedal aria-hidden="true" className="w-5 h-5 text-accent" /> Activities &amp; Languages</h3>
               <ul className="list-disc list-inside text-body space-y-2">
                 <li>PIC, Technical Committee – SUKMA 2026 Swimming (Aug 2026)</li>
                 <li>President, UMP Taekwon-Do Club (2018, 2023)</li>

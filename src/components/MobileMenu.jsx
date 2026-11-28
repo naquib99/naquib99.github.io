@@ -1,3 +1,4 @@
+import { FaTimes } from "react-icons/fa";
 import { navLinks } from "./navLinks";
 
 export const MobileMenu = ({ menuOpen, setMenuOpen, activeSection }) => {
@@ -14,10 +15,10 @@ export const MobileMenu = ({ menuOpen, setMenuOpen, activeSection }) => {
     >
       <button
         onClick={() => setMenuOpen(false)}
-        className="absolute top-6 right-6 text-fg text-3xl focus:outline-none cursor-pointer"
+        className="absolute top-6 right-6 w-11 h-11 inline-flex items-center justify-center rounded-full text-fg cursor-pointer hover:text-accent transition-colors"
         aria-label="Close Menu"
       >
-        &times;
+        <FaTimes aria-hidden="true" className="w-6 h-6" />
       </button>
       {navLinks.map(({ id, label }, i) => (
         <a

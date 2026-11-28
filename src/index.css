@@ -11,8 +11,6 @@
   --card: rgba(255, 255, 255, 0.75);
   --glass: rgba(255, 255, 255, 0.45);
   --accent: #2563eb;
-  --grad-a: #0891b2;
-  --grad-b: #2563eb;
   --globe-opacity: 0.3;
   --globe-opacity-soft: 0.15;
   color-scheme: light;
@@ -28,8 +26,6 @@
   --card: rgba(16, 16, 18, 0.75);
   --glass: rgba(18, 18, 18, 0.45);
   --accent: #3b82f6;
-  --grad-a: #22d3ee;
-  --grad-b: #3b82f6;
   --globe-opacity: 0.55;
   --globe-opacity-soft: 0.3;
   color-scheme: dark;
@@ -45,8 +41,6 @@
   --color-card: var(--card);
   --color-glass: var(--glass);
   --color-accent: var(--accent);
-  --color-grad-a: var(--grad-a);
-  --color-grad-b: var(--grad-b);
 }
 
 html {
@@ -58,7 +52,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Familjen Grotesk", sans-serif;
   background: var(--page);
   color: var(--fg);
 }
@@ -99,7 +93,9 @@ body {
 .reveal {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
@@ -156,9 +152,27 @@ body {
     0 0 2px var(--page);
 }
 
-/* Gradient headings use background-clip text, so a drop-shadow filter is used instead. */
 .heading-halo {
-  filter: drop-shadow(0 0 10px var(--page)) drop-shadow(0 0 3px var(--page));
+  text-shadow:
+    0 0 18px var(--page),
+    0 0 4px var(--page);
+}
+
+/* Browser surfaces in the site palette */
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--fg);
+}
+
+html {
+  caret-color: var(--accent);
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -169,5 +183,11 @@ body {
   .animate-globe-in,
   .animate-enter-up {
     animation: none;
+  }
+
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
   }
 }

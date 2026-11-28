@@ -1,3 +1,4 @@
+import { FaBars } from "react-icons/fa";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { navLinks } from "./navLinks";
@@ -60,11 +61,11 @@ export const Navbar = ({ menuOpen, setMenuOpen, activeSection }) => {
 
             <button
               type="button"
-              className="md:hidden text-2xl text-fg cursor-pointer"
+              className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-full text-fg cursor-pointer hover:text-accent transition-colors"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Open Menu"
             >
-              &#9776;
+              <FaBars aria-hidden="true" className="w-5 h-5" />
             </button>
           </div>
         </div>

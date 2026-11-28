@@ -36,7 +36,7 @@ export const Home = () => {
         <div className="text-center lg:text-left">
           <h1
             style={enter(0)}
-            className="animate-enter-up text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-bold bg-gradient-to-r from-grad-a to-grad-b bg-clip-text text-transparent heading-halo leading-tight mb-4"
+            className="animate-enter-up text-5xl md:text-7xl lg:text-6xl xl:text-7xl font-bold text-accent heading-halo leading-tight mb-4"
           >
             Hello, I'm Naquib
           </h1>
@@ -51,7 +51,7 @@ export const Home = () => {
             style={enter(2)}
             className="animate-enter-up text-body text-lg mb-3 max-w-md mx-auto lg:mx-0 text-halo"
           >
-            I build web and mobile apps end-to-end, from API to UI.
+            I build web and mobile apps end-to-end, from requirements to maintenance.
           </p>
 
           <p

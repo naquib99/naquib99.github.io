@@ -70,8 +70,8 @@ export const Contact = () => {
       className="min-h-screen flex items-center justify-center py-20"
     >
       <RevealOnScroll>
-        <div className="px-4 w-full min-w-[300px] md:w-[500px] sm:w-2/3 p-6">
-          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-grad-b to-grad-a bg-clip-text text-transparent heading-halo text-center">
+        <div className="w-full max-w-[500px] mx-auto px-4 py-6">
+          <h2 className="text-3xl font-bold mb-8 text-fg heading-halo text-center">
             Get In Touch
           </h2>
           <form className="space-y-6" onSubmit={handleSubmit}>
@@ -89,6 +89,7 @@ export const Contact = () => {
               />
             </div>
 
+            <label htmlFor="from_name" className="sr-only">Name</label>
             <input
               type="text"
               id="from_name"
@@ -97,10 +98,11 @@ export const Contact = () => {
               maxLength={100}
               value={formData.from_name}
               className={inputClass}
-              placeholder="Name..."
+              placeholder="Your name"
               onChange={handleChange}
             />
 
+            <label htmlFor="email" className="sr-only">Email</label>
             <input
               type="email"
               id="email"
@@ -109,10 +111,11 @@ export const Contact = () => {
               maxLength={254}
               value={formData.email}
               className={inputClass}
-              placeholder="example@gmail.com"
+              placeholder="you@example.com"
               onChange={handleChange}
             />
 
+            <label htmlFor="message" className="sr-only">Message</label>
             <textarea
               id="message"
               name="message"
@@ -121,7 +124,7 @@ export const Contact = () => {
               maxLength={2000}
               value={formData.message}
               className={inputClass}
-              placeholder="Your Message..."
+              placeholder="Your message"
               onChange={handleChange}
             />
 

@@ -5,13 +5,54 @@ import {
   FaChevronRight,
   FaExternalLinkAlt,
   FaGooglePlay,
+  FaHeartbeat,
+  FaIceCream,
+  FaMobileAlt,
+  FaPenNib,
+  FaUsers,
+  FaVideo,
+  FaWallet,
+  FaWpforms,
 } from "react-icons/fa";
+import { GiHighKick } from "react-icons/gi";
 import { RevealOnScroll } from "../RevealOnScroll";
 import { trackEvent } from "../../analytics";
 
 const projects = [
   {
-    icon: "📱",
+    Icon: GiHighKick,
+    title: "Dojangi",
+    category: "Apps",
+    description:
+      "Currently building: a full-stack system developed with Claude Code, using skills, MCP and plugins for rapid, high-quality iteration from schema to deployment.",
+    points: [
+      "Full-stack Next.js app backed by Supabase",
+      "Deployed on Vercel",
+      "Built end-to-end with Claude Code agentic workflows",
+    ],
+    tech: ["Next.js", "Supabase", "Vercel", "TypeScript", "Claude Code"],
+    links: [
+      {
+        label: "Try it live",
+        href: "https://dojangi.ruangan.my",
+        Icon: FaExternalLinkAlt,
+      },
+    ],
+  },
+  {
+    Icon: FaVideo,
+    title: "AI Video Creation & Editing",
+    category: "AI Exploration",
+    description:
+      "Created and edited a video with Claude Code by giving it context and reference material, then applying skills and MCP to drive the workflow, showing how agentic tooling extends beyond code.",
+    points: [
+      "Context and reference material fed to Claude Code",
+      "Skills and MCP integrations drove the editing workflow",
+    ],
+    tech: ["Claude Code", "Skills", "MCP"],
+  },
+  {
+    Icon: FaMobileAlt,
     title: "Wakaf Selangor Mobile App",
     category: "Apps",
     description:
@@ -37,7 +78,7 @@ const projects = [
     ],
   },
   {
-    icon: "💰",
+    Icon: FaWallet,
     title: "FinanceKeeper",
     category: "Apps",
     description:
@@ -58,7 +99,7 @@ const projects = [
     ],
   },
   {
-    icon: "📝",
+    Icon: FaPenNib,
     title: "Ruangan.My",
     category: "Websites",
     description:
@@ -78,7 +119,7 @@ const projects = [
     ],
   },
   {
-    icon: "🌐",
+    Icon: FaWpforms,
     title: "Borang Online",
     category: "Apps",
     description:
@@ -93,7 +134,7 @@ const projects = [
     tech: ["Laravel", "Filament", "Tailwind CSS", "MySQL", "Microsoft 365 API"],
   },
   {
-    icon: "🌐",
+    Icon: FaUsers,
     title: "eStafPWS",
     category: "Apps",
     description:
@@ -107,7 +148,7 @@ const projects = [
     tech: ["Laravel", "Filament", "PHP", "MySQL", "Microsoft 365 API"],
   },
   {
-    icon: "🍦",
+    Icon: FaIceCream,
     title: "Paman Ice Cream",
     category: "Landing Pages",
     description:
@@ -128,7 +169,7 @@ const projects = [
     ],
   },
   {
-    icon: "🩺",
+    Icon: FaHeartbeat,
     title: "WeKongsi",
     category: "Landing Pages",
     description:
@@ -150,7 +191,7 @@ const projects = [
   },
 ];
 
-const categories = ["Apps", "Websites", "Landing Pages"];
+const categories = ["Apps", "Websites", "Landing Pages", "AI Exploration"];
 
 const arrowClass =
   "absolute top-1/2 -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 flex items-center justify-center rounded-full border border-line bg-glass text-fg backdrop-blur-xl shadow-[0_4px_16px_rgba(0,0,0,0.15)] cursor-pointer transition-all duration-300 hover:border-accent hover:text-accent hover:scale-110 active:scale-95";
@@ -193,7 +234,7 @@ export const Projects = () => {
     >
       <RevealOnScroll>
         <div className="max-w-3xl w-screen mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-grad-a to-grad-b bg-clip-text text-transparent heading-halo text-center">
+          <h2 className="text-3xl font-bold mb-2 text-fg heading-halo text-center">
             Featured Projects
           </h2>
           <p className="text-muted text-sm text-center mb-6 text-halo">
@@ -241,7 +282,9 @@ export const Projects = () => {
               className="flex overflow-x-auto snap-x snap-mandatory rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {items.map(
-                ({ icon, title, description, points, tech, links }, i) => (
+                ({ title, description, points, tech, links, ...project }, i) => {
+                  const { Icon } = project;
+                  return (
                   <div
                     key={title}
                     role="group"
@@ -258,7 +301,8 @@ export const Projects = () => {
                     >
                       <div className="flex items-start justify-between gap-4 mb-2">
                         <h3 className="text-xl md:text-2xl font-bold">
-                          {icon} {title}
+                          <Icon aria-hidden="true" className="inline-block w-5 h-5 mr-2 -mt-1 text-accent" />
+                          {title}
                         </h3>
                         <span className="text-xs font-mono text-muted mt-2 shrink-0">
                           {String(i + 1).padStart(2, "0")} /{" "}
@@ -306,7 +350,8 @@ export const Projects = () => {
                       )}
                     </div>
                   </div>
-                )
+                );
+                }
               )}
             </div>
 
