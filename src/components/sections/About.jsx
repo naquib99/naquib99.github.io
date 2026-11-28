@@ -59,13 +59,13 @@ const experience = [
     company: "Perbadanan Wakaf Selangor (PWS)",
     period: "Sep 2023 – Present",
     points: [
-      "Developed and maintained the Wakaf Selangor mobile app (Ionic, Angular, TypeScript) for iOS and Android, and owned its REST API layer to WordPress and internal transaction services: real-time updates, digital receipting and donation processing.",
-      "Designed, developed and shipped two full-stack Laravel/Filament/MySQL apps end-to-end (eStafPWS and Borang Online), reducing internal processing time by 50%.",
-      "Integrated Microsoft 365 (Microsoft Graph) for email notifications and Microsoft SSO login.",
-      "Independently built a new system end-to-end with Claude Code, using skills, MCP integrations and plugins to speed up feature delivery, debugging and code reviews.",
-      "Managed all source code with Git and GitHub: clean branch workflows, descriptive commits and full version history.",
-      "Gathered requirements with stakeholders and handled production support across application, database and server layers (cPanel, Plesk, WordPress).",
-      "Assisted the rollout of an LHDNM-approved digital receipting system, digitizing thousands of donor records.",
+      "Built and main\u00ADtained the Wakaf Selangor mobile app for iOS and Android, and owned the REST API that links it to WordPress and internal systems for live updates, digital receipts and donations.",
+      "Designed and shipped two full-stack Laravel apps, eStafPWS and Borang Online, cutting internal pro\u00ADcessing time by 50%.",
+      "Added Microsoft 365 email alerts and single sign-on to both apps.",
+      "Built a new system on my own with Claude Code, using skills, MCP and plugins to speed up delivery, debugging and code reviews.",
+      "Kept all code in Git and GitHub with clean branches, clear commits and full history.",
+      "Worked with stake\u00ADholders on require\u00ADments and gave pro\u00ADduction support across the app, database and server.",
+      "Helped roll out an LHDNM-approved digital receipt system that moved thousands of donor records off paper.",
     ],
   },
   {
@@ -73,8 +73,8 @@ const experience = [
     company: "Majlis Agama Islam Selangor (MAIS)",
     period: "Mar 2023 – Aug 2023",
     points: [
-      "Shipped a cross-platform mobile app (Ionic, Angular, TypeScript) from scratch, cutting development time by 40% versus native.",
-      "Picked up new framework conventions with minimal supervision, took part in code reviews and contributed backend logic that reduced manual data entry.",
+      "Shipped a cross-platform mobile app from scratch, cutting dev time by 40% versus native.",
+      "Learned new frame\u00ADworks with little super\u00ADvision, joined code reviews and wrote backend logic that cut manual data entry.",
     ],
   },
   {
@@ -82,7 +82,7 @@ const experience = [
     company: "iCEPS UiTM",
     period: "Sep 2019 – Feb 2020",
     points: [
-      "Built 15+ responsive UI components for an Android/iOS app (Ionic, Angular), migrating ~60% of internal workflows to mobile.",
+      "Built 15+ responsive UI components for an Android and iOS app, moving about 60% of internal work to mobile.",
     ],
   },
 ];
