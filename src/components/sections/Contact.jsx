@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { RevealOnScroll } from "../RevealOnScroll";
 import emailjs from "@emailjs/browser";
 import { trackEvent } from "../../analytics";
@@ -22,7 +22,7 @@ export const Contact = () => {
   const [formData, setFormData] = useState(emptyForm);
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState({ type: "idle", text: "" });
-  const mountedAt = useRef(Date.now());
+  const [mountedAt] = useState(() => Date.now());
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -32,7 +32,7 @@ export const Contact = () => {
     if (status.type === "sending") return;
 
     // Honeypot filled or submitted too fast: pretend success, send nothing.
-    if (honeypot || Date.now() - mountedAt.current < MIN_FILL_MS) {
+    if (honeypot || Date.now() - mountedAt < MIN_FILL_MS) {
       setStatus({ type: "success", text: "Message sent!" });
       setFormData(emptyForm);
       return;
