@@ -103,7 +103,7 @@ export const About = () => {
           </h2>
 
           <div className="rounded-xl p-8 border-line border bg-card backdrop-blur-md hover:-translate-y-1 transition-all">
-            <div className="text-body mb-6 space-y-4 text-justify hyphens-auto">
+            <div className="text-body mb-6 space-y-4 sm:text-justify sm:hyphens-auto">
               <p>
                 I'm a Full-Stack Software Developer with 3+ years of
                 professional experience owning features across the whole
@@ -165,7 +165,7 @@ export const About = () => {
                     {role}
                   </h4>
                   <p className="text-body text-sm mb-2">{company}</p>
-                  <ul className="list-disc ml-5 text-sm text-muted space-y-1">
+                  <ul className="list-disc ml-5 text-sm text-muted space-y-1 sm:text-justify sm:hyphens-auto">
                     {points.map((point) => (
                       <li key={point}>{point}</li>
                     ))}

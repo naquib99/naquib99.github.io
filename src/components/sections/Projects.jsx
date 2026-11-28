@@ -309,7 +309,7 @@ export const Projects = () => {
                           {String(items.length).padStart(2, "0")}
                         </span>
                       </div>
-                      <p className="text-muted mb-4">{description}</p>
+                      <p className="text-muted mb-4 sm:text-justify sm:hyphens-auto">{description}</p>
 
                       <ul className="text-muted mb-4 list-disc list-inside space-y-1 text-sm">
                         {points.map((point) => (
